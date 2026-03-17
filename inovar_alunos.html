@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inovar+ Alunos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 1em;
+    }
+    main {
+      padding: 1em;
+      max-width: 600px;
+      margin: auto;
+    }
+    section {
+      background: white;
+      padding: 1em;
+      margin-bottom: 1em;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #4CAF50;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.5em 1em;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.5em;
+      margin: 0.3em 0 1em 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      padding: 0.5em 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Inovar+ Alunos</h1>
+  </header>
+  <main>
+    <!-- Marcar faltas -->
+    <section>
+      <h2>Marcar Faltas</h2>
+      <label for="disciplina">Disciplina:</label>
+      <select id="disciplina">
+        <option>Matemática</option>
+        <option>Português</option>
+        <option>História</option>
+        <option>Ciências</option>
+      </select>
+      <label for="motivo">Motivo (opcional):</label>
+      <input type="text" id="motivo" placeholder="Ex: Doença">
+      <button onclick="marcarFalta()">Marcar Falta</button>
+      <ul id="faltasLista"></ul>
+    </section>
+
+    <!-- Recados -->
+    <section>
+      <h2>Recados</h2>
+      <label for="recado">Novo recado:</label>
+      <textarea id="recado" placeholder="Digite seu recado aqui"></textarea>
+      <button onclick="adicionarRecado()">Enviar Recado</button>
+      <ul id="recadosLista"></ul>
+    </section>
+  </main>
+
+  <script>
+    function marcarFalta() {
+      const disciplina = document.getElementById('disciplina').value;
+      const motivo = document.getElementById('motivo').value || "Sem motivo";
+      const lista = document.getElementById('faltasLista');
+      const item = document.createElement('li');
+      item.textContent = `${disciplina} - ${motivo} (${new Date().toLocaleDateString()})`;
+      lista.appendChild(item);
+      document.getElementById('motivo').value = '';
+    }
+
+    function adicionarRecado() {
+      const recado = document.getElementById('recado').value;
+      if(recado.trim() === '') return alert('Digite algo!');
+      const lista = document.getElementById('recadosLista');
+      const item = document.createElement('li');
+      item.textContent = `${recado} (${new Date().toLocaleTimeString()})`;
+      lista.appendChild(item);
+      document.getElementById('recado').value = '';
+    }
+  </script>
+</body>
+</html>
